@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prompt Vault privacy policy</title>
-    <meta name="description" content="Privacy policy for the Prompt Vault Chrome extension. Prompts stay on your device. A license check sends only the key and a device name to Dodo Payments." />
+    <title>Prompt Ferry privacy policy</title>
+    <meta name="description" content="Privacy policy for the Prompt Ferry Chrome extension. Prompts stay on your device. A license check sends only the key and a device name to Dodo Payments." />
     <link rel="canonical" href="https://rajeshradhakrishnanmvk.github.io/privacy.html" />
     <style>
       :root {
@@ -29,7 +29,9 @@
         margin: 0 auto;
         padding: 48px 20px 80px;
       }
-      header { margin-bottom: 28px; }
+      header {
+        margin-bottom: 28px;
+      }
       .kicker {
         margin: 0 0 8px;
         font-family: "Segoe UI", sans-serif;
@@ -84,35 +86,40 @@
   <body>
     <main>
       <header>
-        <p class="kicker">Prompt Vault</p>
+        <p class="kicker">Prompt Ferry</p>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated 28 November 2026</p>
+        <p class="updated">Last updated 29 November 2026</p>
       </header>
+
       <p>
-        Prompt Vault is a Chrome extension that stores prompts you write and inserts them into chat boxes when you ask it to. This policy covers the live extension published as Prompt Vault. It does not cover a separately loaded test build.
+        Prompt Ferry is a Chrome extension that stores prompts you write and inserts them into chat boxes when you ask it to. This policy covers the live extension published as Prompt Ferry. It does not cover a separately loaded test build.
       </p>
+
       <h2>Who this applies to</h2>
       <p>
-        This policy applies to the Prompt Vault extension distributed by the developer of Prompt Vault. The developer site is <a href="https://rajeshradhakrishnanmvk.github.io/">https://rajeshradhakrishnanmvk.github.io/</a>. The extension is not directed at children under 13, and we do not knowingly collect personal information from them.
+        This policy applies to the Prompt Ferry extension distributed by the developer of Prompt Ferry. The developer site is <a href="https://rajeshradhakrishnanmvk.github.io/">https://rajeshradhakrishnanmvk.github.io/</a>. The extension is not directed at children under 13, and we do not knowingly collect personal information from them.
       </p>
+
       <h2>Prompts stay on your device</h2>
       <p>
         Prompts, titles, tags, favorites, and the theme you pick are stored in <code>chrome.storage.local</code> in your browser profile. Uninstalling the extension removes that data. We do not operate a server that receives your prompts, and the extension does not send prompt text to us.
       </p>
       <p>Import and export are files you choose. Export does not upload the library.</p>
+
       <h2>What the extension reads on web pages</h2>
       <p>On ChatGPT, Claude, Gemini, and Grok (including the Grok page on x.com and twitter.com), a content script can:</p>
       <ul>
         <li>show the quick-insert palette</li>
         <li>write a prompt you chose into the message box</li>
-        <li>read the current text selection only when you choose <strong>Save selection to Prompt Vault</strong></li>
+        <li>read the current text selection only when you choose <strong>Save selection to Prompt Ferry</strong></li>
       </ul>
       <p>
         It does not crawl the conversation, and it does not run on other sites. The context-menu item can save a selection on any page. On pages without the content script, Chrome provides the selected text to the menu action. That text is written into local storage and is not transmitted.
       </p>
+
       <h2>License check</h2>
       <p>
-        Pro is an optional subscription of $4.99 per month, sold by Dodo Payments. Buy Pro opens their checkout in a new browser tab. Card details stay with Dodo Payments. Prompt Vault does not see them, and it does not load the checkout page inside the extension.
+        Pro is an optional subscription of $4.99 per month, sold by Dodo Payments. Buy Pro opens their checkout in a new browser tab. Card details stay with Dodo Payments. Prompt Ferry does not see them, and it does not load the checkout page inside the extension.
       </p>
       <p>
         After you pay, you receive a license key by email and paste it into the extension. Activating, re-checking, or deactivating that key sends only the key and a device name the extension generates (and, after activation, the instance id Dodo returned) to <code>https://live.dodopayments.com</code>. It does not send your prompts. Dodo may return the email address on the purchase so the extension can show who the license belongs to. That license state is stored in <code>chrome.storage.local</code>.
@@ -120,6 +127,7 @@
       <p>
         A successful check is repeated at most once a day. If the subscription was canceled, the next successful check turns Pro off. If the license server cannot be reached, Pro stays on for a limited offline grace period. That grace period does not apply when Dodo reports the key as invalid.
       </p>
+
       <h2>What we do not do</h2>
       <ul>
         <li>We do not sell or share your prompts.</li>
@@ -127,28 +135,46 @@
         <li>We do not require an account for the free library.</li>
         <li>We do not run remote code. The extension’s scripts and fonts ship inside the package.</li>
       </ul>
+
       <h2>Permissions</h2>
       <table>
         <thead>
           <tr><th>Permission</th><th>Why</th></tr>
         </thead>
         <tbody>
-          <tr><td>storage</td><td>Save your library, settings, and license state on this device.</td></tr>
-          <tr><td>contextMenus</td><td>Add Save selection to Prompt Vault.</td></tr>
-          <tr><td>activeTab</td><td>Message the tab you are using when you insert from the popup or open the palette with the shortcut.</td></tr>
-          <tr><td>Host access to the chat sites</td><td>Insert into those message boxes and show the palette.</td></tr>
-          <tr><td>Host access to live.dodopayments.com</td><td>Activate, re-check, and deactivate a license key. The request body is the key and a device name or instance id.</td></tr>
+          <tr>
+            <td>storage</td>
+            <td>Save your library, settings, and license state on this device.</td>
+          </tr>
+          <tr>
+            <td>contextMenus</td>
+            <td>Add Save selection to Prompt Ferry.</td>
+          </tr>
+          <tr>
+            <td>activeTab</td>
+            <td>Message the tab you are using when you insert from the popup or open the palette with the shortcut.</td>
+          </tr>
+          <tr>
+            <td>Host access to the chat sites</td>
+            <td>Insert into those message boxes and show the palette.</td>
+          </tr>
+          <tr>
+            <td>Host access to live.dodopayments.com</td>
+            <td>Activate, re-check, and deactivate a license key. The request body is the key and a device name or instance id.</td>
+          </tr>
         </tbody>
       </table>
+
       <h2>Contact</h2>
       <p>
         Questions about this policy: <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a>
       </p>
       <p>
-        That is the support address for the Chrome Web Store listing for Prompt Vault.
+        That is the support address for the Chrome Web Store listing for Prompt Ferry.
       </p>
+
       <footer>
-        <p>Prompt Vault. This page is the privacy policy for the Chrome Web Store listing.</p>
+        <p>Prompt Ferry. This page is the privacy policy for the Chrome Web Store listing.</p>
       </footer>
     </main>
   </body>
