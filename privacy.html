@@ -77,10 +77,19 @@
       th { color: var(--muted); font-weight: 650; }
       footer {
         margin-top: 36px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
         color: var(--muted);
         font-family: "Segoe UI", sans-serif;
         font-size: 14px;
       }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin: 12px 0;
+      }
+      footer nav a { white-space: nowrap; }
     </style>
   </head>
   <body>
@@ -175,6 +184,14 @@
 
       <footer>
         <p>Prompt Ferry. This page is the privacy policy for the Chrome Web Store listing.</p>
+        <nav aria-label="Prompt Ferry">
+          <a href="/prompt-ferry/">Product</a>
+          <a href="/prompt-ferry/terms.html">Terms</a>
+          <a href="/privacy.html" aria-current="page">Privacy</a>
+          <a href="/prompt-ferry/refund.html">Refund and cancellation</a>
+          <a href="mailto:bhadraofficestore@gmail.com">Contact</a>
+        </nav>
+        <p>Support: <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a></p>
       </footer>
     </main>
   </body>
