@@ -180,7 +180,7 @@
       <p>The request goes from your browser to the endpoint you chose. The developer is not in that path and does not receive the prompt, the grid, the page text, or the API key.</p>
       <p>Before any data is sent, AI Request Dry Run &amp; PII Guard opens. It shows the exact payload, including the endpoint and the model. It also scrubs emails, phone numbers, Social Security numbers, card numbers, and IP addresses with regular expressions. Both checks are on by default. You confirm or cancel. You can turn either check off. Scrubbing is a best-effort filter, not a guarantee that every sensitive value is removed.</p>
       <p>API keys stay in <code>chrome.storage.local</code>. They are sent only to the endpoint you chose.</p>
-      <p>When you add a remote provider, the extension asks for access to that endpoint. It does not keep access to every website for these calls. The default local provider does not need that access.</p>
+      <p>Local AI servers on this computer are limited to <code>localhost</code>, <code>127.0.0.1</code>, and <code>[::1]</code> on port 11434 (Ollama), port 1234 (LM Studio), and port 8000 (LocalAI or vLLM). When you save or test a remote or custom provider, the extension asks for that one origin. It does not ask for every website.</p>
 
       <h2 id="privacy">Privacy</h2>
       <p>AIGrid has no developer backend, no analytics, and no account. The developer does not collect, receive, or sell your browsing data, extracted tables, or API keys.</p>

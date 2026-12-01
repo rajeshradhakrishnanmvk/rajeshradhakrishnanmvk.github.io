@@ -105,12 +105,12 @@
   <body>
     <main>
       <header>
-        <p class="kicker"><a href="./">AIGrid</a></p>
+        <p class="kicker"><a href="https://rajeshradhakrishnanmvk.github.io/aigrid/">AIGrid</a></p>
         <h1>Privacy policy</h1>
         <p class="updated">Last updated 1 December 2026</p>
       </header>
 
-      <p>AIGrid is a Chrome extension that extracts tabular and repeating structured data from the page you are viewing into a spreadsheet-style grid, and can optionally send a request you confirm to an AI endpoint you configure. This policy covers the AIGrid extension published by Rajesh Radhakrishnan. The product page is <a href="./">AIGrid</a>.</p>
+      <p>AIGrid is a Chrome extension that extracts tabular and repeating structured data from the page you are viewing into a spreadsheet-style grid, and can optionally send a request you confirm to an AI endpoint you configure. This policy covers the AIGrid extension published by Rajesh Radhakrishnan. The product page is <a href="https://rajeshradhakrishnanmvk.github.io/aigrid/">https://rajeshradhakrishnanmvk.github.io/aigrid/</a>.</p>
 
       <h2>Who this applies to</h2>
       <p>This policy applies to the AIGrid extension distributed by Rajesh Radhakrishnan. The developer site is <a href="https://rajeshradhakrishnanmvk.github.io/">https://rajeshradhakrishnanmvk.github.io/</a>. The extension is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
@@ -127,14 +127,15 @@
 
       <h2>What the extension reads on a page</h2>
       <p>When you click Extract Table, Extract Cards, Pick Element, or AI Extract, AIGrid reads structured or visible content from the tab you are viewing. Examples are an HTML table, repeating cards, an element you pick, or cleaned visible text for an AI extract. That content is processed in the extension on your computer so it can be shown in the grid.</p>
-      <p>The extension does not record your browsing history. It does not read a page until you start one of those actions, and it does not read pages in the background.</p>
+      <p>There is no content script on web pages. The extension does not record your browsing history. It does not read a page until you start one of those actions, and it does not read pages in the background.</p>
 
       <h2>AI connections</h2>
       <p>AI features are optional. The default is a local OpenAI-compatible endpoint (<code>http://localhost:11434/v1</code>, typically Ollama). You may instead choose LM Studio, OpenAI, Groq, OpenRouter, or a custom URL.</p>
       <p>If you use those features:</p>
       <ul>
         <li>The request goes directly from your browser to the endpoint you configured. The developer is not in that path and does not receive the prompt, the grid, the page text, or the API key.</li>
-        <li>When you add a remote provider, the extension asks for access to that endpoint. It does not keep access to every website in order to call an AI provider. The default local provider does not need that access.</li>
+        <li>Local servers are reached only on this computer: <code>localhost</code>, <code>127.0.0.1</code>, and <code>[::1]</code>, on port 11434 (Ollama), port 1234 (LM Studio), and port 8000 (LocalAI or vLLM).</li>
+        <li>When you save or test a remote or custom provider, the extension asks for that one origin. Patterns that could match many sites are only an allowlist for that request. It never requests the wildcard.</li>
         <li>By default, AI Request Dry Run &amp; PII Guard shows the destination and the exact payload, so you can cancel or confirm. You can turn this off.</li>
         <li>By default, PII Guard scrubs emails, phone numbers, Social Security numbers, payment-card numbers, and IP addresses in the outgoing payload. This is a best-effort regular-expression filter, not a guarantee that every sensitive value is removed. You can turn it off.</li>
         <li>The provider you choose processes that request under its own privacy policy and terms. Read those before you send data to a cloud API.</li>
@@ -150,7 +151,7 @@
       </ul>
 
       <h2>Permissions</h2>
-      <p>AIGrid’s access matches the action you take. It does not hold standing access to every website.</p>
+      <p>The extension’s permissions are <code>activeTab</code>, <code>scripting</code>, <code>storage</code>, and <code>sidePanel</code>. It has no content script. It does not hold standing access to every website.</p>
       <div class="table-wrap">
       <table>
         <thead>
@@ -163,7 +164,7 @@
           </tr>
           <tr>
             <td>scripting</td>
-            <td>Read that tab for the action you started. The page is not read in the background.</td>
+            <td>Read that tab for the action you started. There is no content script. The page is not read in the background.</td>
           </tr>
           <tr>
             <td>storage</td>
@@ -174,8 +175,12 @@
             <td>Open the grid in the side panel next to the page. The toolbar icon opens this panel.</td>
           </tr>
           <tr>
-            <td>Host access to a remote AI endpoint</td>
-            <td>Requested when you add a remote provider, and used to reach the endpoint you chose. Not requested for the default local provider.</td>
+            <td>Host access for local AI servers</td>
+            <td>Limited to <code>http://localhost</code>, <code>http://127.0.0.1</code>, and <code>http://[::1]</code> on port 11434 (Ollama), port 1234 (LM Studio), and port 8000 (LocalAI or vLLM).</td>
+          </tr>
+          <tr>
+            <td>Optional host access</td>
+            <td>Declared only as an allowlist: <code>http://*/*</code>, <code>https://*/*</code>, and loopback patterns. When you save or test a remote or custom provider, the extension requests that one origin. It never requests the wildcard.</td>
           </tr>
         </tbody>
       </table>
@@ -195,7 +200,7 @@
       <footer>
         <p>AIGrid. This page is the privacy policy for the Chrome Web Store listing.</p>
         <nav aria-label="AIGrid">
-          <a href="./">Product</a>
+          <a href="https://rajeshradhakrishnanmvk.github.io/aigrid/">Product</a>
           <a href="terms.html">Terms</a>
           <a href="privacy.html" aria-current="page">Privacy</a>
           <a href="mailto:bhadraofficestore@gmail.com">Contact</a>
