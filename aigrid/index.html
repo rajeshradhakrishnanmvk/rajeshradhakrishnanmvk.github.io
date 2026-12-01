@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIGrid</title>
+    <meta name="description" content="AIGrid is a free Chrome side-panel extension. Extract HTML tables, repeating cards, or elements you pick into an editable grid. Optional AI uses a provider you configure. Version 1.0.0." />
+    <link rel="canonical" href="https://rajeshradhakrishnanmvk.github.io/aigrid/" />
+    <link rel="icon" href="images/icon-128.png" type="image/png" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe6;
+        --paper: #fffaf3;
+        --ink: #1c1915;
+        --muted: #6b6358;
+        --line: #e4dacb;
+        --accent: #7a4510;
+        --mark: #f3e0c4;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+        overflow-wrap: break-word;
+      }
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      header { margin-bottom: 28px; }
+      .brand {
+        display: block;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+      }
+      .kicker {
+        margin: 0 0 8px;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 40px;
+        line-height: 1.15;
+        font-weight: 600;
+      }
+      .lede { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+      .updated {
+        margin: 0;
+        color: var(--muted);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      h2 {
+        margin: 32px 0 8px;
+        font-size: 22px;
+        line-height: 1.3;
+      }
+      p, li { margin: 0 0 12px; }
+      ul, ol { padding-left: 1.2em; }
+      a { color: var(--accent); }
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+        background: var(--mark);
+        padding: 0 0.25em;
+      }
+      .toc {
+        margin: 20px 0 8px;
+        padding: 12px 16px 4px 32px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 15px;
+      }
+      figure {
+        margin: 20px 0 28px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      figure img { display: block; width: 100%; height: auto; }
+      .video {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #1c1915;
+      }
+      .video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      figcaption {
+        padding: 10px 14px 12px;
+        color: var(--muted);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      address { font-style: normal; }
+      footer {
+        margin-top: 36px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin: 12px 0;
+      }
+      footer nav a { white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="brand" src="images/icon-128.png" width="128" height="128" alt="AIGrid icon" />
+        <p class="kicker">Chrome extension</p>
+        <h1>AIGrid</h1>
+        <p class="lede">Web Data Extractor &amp; Agentic Grid. Extract a table, repeating cards, or elements you pick into an editable grid.</p>
+        <p>Version 1.0.0. AIGrid is free. There is no paid tier and no account.</p>
+        <p class="updated">Last updated 1 December 2026</p>
+      </header>
+
+      <p>AIGrid is a Chrome extension. The Chrome Web Store listing is coming.</p>
+
+      <ul class="toc">
+        <li><a href="#what">What AIGrid does</a></li>
+        <li><a href="#ai">Optional AI</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <h2 id="what">What AIGrid does</h2>
+      <p>AIGrid opens in the Chrome side panel, next to the page you are viewing. It reads that page only after you start an action, and it puts the result in a spreadsheet-style grid.</p>
+      <p>Extract Table takes an HTML table. Extract Cards takes repeating cards, such as job listings or product cards. Pick Element lets you hover an item and take every similar item on the page.</p>
+      <p>In the grid, sort and filter. Add, edit, and delete rows and columns. Search the cells. Export CSV or JSON, or copy the grid.</p>
+      <p>The current grid and your settings stay in <code>chrome.storage.local</code> in this browser profile. Nothing is uploaded to the developer. Uninstalling the extension removes that data.</p>
+
+      <h2>Screenshots</h2>
+      <figure>
+        <img src="images/screenshot-01-extract-table-1280x800.png" width="1280" height="800" alt="AIGrid side panel after Extract Table. An inventory table on the page is in the grid, with columns such as SKU, product name, and category. Buttons read CSV, JSON, and Copy." />
+        <figcaption>Extract Table reads the HTML table on the current page into the side panel. Sort, filter, and edit, then export CSV or JSON, or copy the grid.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-03-extract-cards-1280x800.png" width="1280" height="800" alt="AIGrid side panel after Extract Cards. Four job listing cards on the page appear as rows, with title, price, and tag." />
+        <figcaption>Extract Cards turns repeating cards, such as this job board, into rows. Title, price, and tag land in the grid.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-02-element-picker-1280x800.png" width="1280" height="800" alt="AIGrid element picker hovering a table cell. A tip says there are 56 matches on the page, and that a click extracts them. Escape cancels." />
+        <figcaption>Pick Element is on. Hovering a cell shows 56 matches on the page. Click extracts them. Escape cancels.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-04-pii-guard-1280x800.png" width="1280" height="800" alt="AI Request Dry Run and PII Guard dialog. Regex scrubbing is checked. The status says no sensitive emails, phones, Social Security numbers, credit cards, or IP addresses were detected. The payload is previewed. Buttons are Cancel Request and Confirm and Send to AI." />
+        <figcaption>AI Request Dry Run &amp; PII Guard shows the endpoint, the model, and the payload before anything is sent. Regex scrubbing for emails, phones, Social Security numbers, card numbers, and IP addresses is on. Confirm sends it. Cancel does not.</figcaption>
+      </figure>
+
+      <h2 id="ai">Optional AI</h2>
+      <p>AI Extract is optional. You ask in ordinary language over the grid. The request uses an AI provider you configure.</p>
+      <p>The default is local Ollama, at <code>http://localhost:11434/v1</code>. Presets are LM Studio, OpenAI, OpenRouter, and Groq. You can also enter a custom OpenAI-compatible URL.</p>
+      <p>The request goes from your browser to the endpoint you chose. The developer is not in that path and does not receive the prompt, the grid, the page text, or the API key.</p>
+      <p>Before any data is sent, AI Request Dry Run &amp; PII Guard opens. It shows the exact payload, including the endpoint and the model. It also scrubs emails, phone numbers, Social Security numbers, card numbers, and IP addresses with regular expressions. Both checks are on by default. You confirm or cancel. You can turn either check off. Scrubbing is a best-effort filter, not a guarantee that every sensitive value is removed.</p>
+      <p>API keys stay in <code>chrome.storage.local</code>. They are sent only to the endpoint you chose.</p>
+      <p>When you add a remote provider, the extension asks for access to that endpoint. It does not keep access to every website for these calls. The default local provider does not need that access.</p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>AIGrid has no developer backend, no analytics, and no account. The developer does not collect, receive, or sell your browsing data, extracted tables, or API keys.</p>
+      <p>The extension reads the current tab when you start Extract Table, Extract Cards, Pick Element, or AI Extract. It does not record browsing history, and it does not read a page in the background.</p>
+      <p>Settings, API keys, and a cache of the current grid stay on this device. If you use AI, the confirmed request goes only to the endpoint you configured. A provider you choose processes that request under its own privacy policy and terms.</p>
+      <p>The full text, including permissions, is the <a href="privacy.html">Privacy Policy</a>. Use of the extension is also covered by the <a href="terms.html">Terms of Service</a>.</p>
+
+      <h2 id="demo">Demo</h2>
+      <p>A short demo shows extraction, the element picker, cards, and the dry-run dialog.</p>
+      <figure>
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/c1N30_I49Vw"
+            title="AIGrid demo: extract a table, pick elements, extract cards, and review the dry run"
+            width="1280"
+            height="720"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+        <figcaption>Demo video. <a href="https://youtu.be/c1N30_I49Vw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+      </figure>
+
+      <h2 id="contact">Contact</h2>
+      <p>AIGrid is created and supported by Rajesh Radhakrishnan. The developer site is <a href="https://rajeshradhakrishnanmvk.github.io/">https://rajeshradhakrishnanmvk.github.io/</a>.</p>
+      <address>
+        <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a>
+      </address>
+      <p>That address is monitored for support. No account on this website is required to read these pages or to write to that address.</p>
+
+      <footer>
+        <nav aria-label="AIGrid">
+          <a href="./" aria-current="page">Product</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="mailto:bhadraofficestore@gmail.com">Contact</a>
+        </nav>
+        <p>Support: <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
