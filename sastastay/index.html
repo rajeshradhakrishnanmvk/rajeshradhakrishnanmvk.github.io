@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SastaStay</title>
+    <meta name="description" content="SastaStay is a free Chrome side-panel extension. Describe a trip in India in plain words, open the same hotel search on Booking.com, Agoda, MakeMyTrip and other Indian booking sites, and compare prices. Parsing runs on-device. Version 1.0.0." />
+    <link rel="canonical" href="https://rajeshradhakrishnanmvk.github.io/sastastay/" />
+    <link rel="icon" href="images/icon-128.png" type="image/png" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe6;
+        --paper: #fffaf3;
+        --ink: #1c1915;
+        --muted: #6b6358;
+        --line: #e4dacb;
+        --accent: #7a4510;
+        --mark: #f3e0c4;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+        overflow-wrap: break-word;
+      }
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      header { margin-bottom: 28px; }
+      .brand {
+        display: block;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+      }
+      .kicker {
+        margin: 0 0 8px;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .kicker a { color: var(--accent); text-decoration: none; }
+      .kicker a:hover { text-decoration: underline; }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 40px;
+        line-height: 1.15;
+        font-weight: 600;
+      }
+      .lede { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+      .updated {
+        margin: 0;
+        color: var(--muted);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      h2 {
+        margin: 32px 0 8px;
+        font-size: 22px;
+        line-height: 1.3;
+      }
+      p, li { margin: 0 0 12px; }
+      ul, ol { padding-left: 1.2em; }
+      a { color: var(--accent); }
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+        background: var(--mark);
+        padding: 0 0.25em;
+      }
+      .toc {
+        margin: 20px 0 8px;
+        padding: 12px 16px 4px 32px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 15px;
+      }
+      .table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 15px;
+        background: var(--paper);
+      }
+      th, td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th { color: var(--muted); font-weight: 650; }
+      address { font-style: normal; }
+      footer {
+        margin-top: 36px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin: 12px 0;
+      }
+      footer nav a { white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="brand" src="images/icon-128.png" width="128" height="128" alt="SastaStay icon" />
+        <p class="kicker">Chrome extension</p>
+        <h1>SastaStay</h1>
+        <p class="lede">India Hotel Price Finder with On-Device AI. Describe your trip in plain words, open the same search on several booking sites, and compare prices in the side panel.</p>
+        <p>Version 1.0.0. SastaStay is free. There is no paid tier and no account.</p>
+        <p class="updated">Last updated 8 December 2026</p>
+      </header>
+
+      <p>SastaStay is a Chrome extension. The Chrome Web Store listing is coming.</p>
+
+      <ul class="toc">
+        <li><a href="#what">What SastaStay does</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#sites">Supported booking sites</a></li>
+        <li><a href="#ai">On-device AI</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <h2 id="what">What SastaStay does</h2>
+      <p>SastaStay (“sasta” means affordable) helps you find a cheaper stay in India without retyping the same search on every booking site. It opens in the Chrome side panel, next to the page you are viewing.</p>
+      <p>Type your trip the way you would say it, for example “One night stay 2 adults and 1 kid on 30 and 31 December in and around Coimbatore”. SastaStay turns that into search criteria: destination, check-in and check-out dates, nights, adults, children and their ages, and rooms. You can edit anything it understood before you search.</p>
+      <p>With one click, it opens that search in background tabs on the booking sites you chose. On each tab it fills in the search form where the site allows it, reads the prices shown on the results, and shows you the cheapest price from each site in one place.</p>
+
+      <h2 id="features">Features</h2>
+      <ul>
+        <li><strong>Plain-language trip search.</strong> Describe your stay in ordinary words. Chrome’s built-in on-device AI (Gemini Nano) parses it, or a built-in rule-based parser does when you turn off “Use only Chrome On-Device AI”.</li>
+        <li><strong>Editable criteria.</strong> Check and adjust the destination, dates, guests, and rooms before searching.</li>
+        <li><strong>One search, several sites.</strong> Open the same search in separate background tabs on the booking sites you select.</li>
+        <li><strong>Form pre-fill.</strong> SastaStay fills in the destination, dates, guests, and rooms on those pages where the site allows it, and adds a small overlay with “Re-populate” and “Locate Submit” buttons.</li>
+        <li><strong>Price comparison.</strong> It reads the visible search results and shows the lowest price in rupees found on each site, a best-deal banner, an approximate price per adult, and how much you save compared with the most expensive site.</li>
+        <li><strong>Share on WhatsApp.</strong> Copy a plain-text summary, or open WhatsApp with it, to share the comparison and split costs with friends.</li>
+        <li><strong>Recent searches.</strong> Your last five searches and your chosen sites are remembered, locally in your browser. You can clear recent searches in the side panel.</li>
+      </ul>
+      <p>Prices are read from the booking pages as displayed and may differ at checkout. Requires desktop Chrome 114 or later for the side panel.</p>
+
+      <h2 id="sites">Supported booking sites</h2>
+      <p>You choose which of these sites SastaStay opens and compares:</p>
+      <ul>
+        <li>Booking.com</li>
+        <li>Agoda</li>
+        <li>MakeMyTrip</li>
+        <li>Goibibo</li>
+        <li>Airbnb (India)</li>
+        <li>Cleartrip</li>
+        <li>Yatra</li>
+      </ul>
+      <p>SastaStay is an independent tool. It is not affiliated with, endorsed by, or sponsored by Booking.com, Agoda, MakeMyTrip, Goibibo, Airbnb, Cleartrip or Yatra. It is also not affiliated with WhatsApp or Google. All product names and trademarks belong to their respective owners.</p>
+
+      <h2 id="ai">On-device AI</h2>
+      <p>The natural-language parsing uses Chrome’s built-in AI (Gemini Nano, through the Prompt API), which runs on your computer. SastaStay has no AI server of its own, and your trip description is not sent to the developer.</p>
+      <p>On-device AI parsing needs Chrome 138 or later with Gemini Nano available on your device. If Chrome needs to download the model, Chrome handles that download. If you turn off “Use only Chrome On-Device AI”, SastaStay can fall back to its own rule-based parser, which also runs in the extension.</p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>SastaStay has no developer backend, no accounts, no analytics, and no ads. The developer does not collect, receive, or sell your trip searches or the prices it reads.</p>
+      <p>Your trip description, saved preferences, and the current comparison stay on your device. When SastaStay opens a booking site, that site receives the search terms in the address of the page, under its own privacy policy. If you press “Share on WhatsApp”, the comparison summary is placed in a WhatsApp share link.</p>
+      <p>The full text, including permissions, is the <a href="privacy.html">Privacy Policy</a>. Use of the extension is also covered by the <a href="terms.html">Terms of Service</a>.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>SastaStay is created and supported by Rajesh Radhakrishnan. The developer site is <a href="https://rajeshradhakrishnanmvk.github.io/">https://rajeshradhakrishnanmvk.github.io/</a>.</p>
+      <address>
+        <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a>
+      </address>
+      <p>That address is monitored for support. No account on this website is required to read these pages or to write to that address.</p>
+
+      <footer>
+        <nav aria-label="SastaStay">
+          <a href="./" aria-current="page">Product</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="mailto:bhadraofficestore@gmail.com">Contact</a>
+        </nav>
+        <p>Support: <a href="mailto:bhadraofficestore@gmail.com">bhadraofficestore@gmail.com</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
